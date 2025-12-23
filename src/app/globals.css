@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-holiday-red: #ff8fa3;
+  --color-holiday-green: #80b918;
+  --color-holiday-gold: #ffd60a;
+  --color-holiday-midnight: #0f172a;
+
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-geist-mono), serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+
+  /* Glossy Festive Gradients */
+  /* Glossy Festive Gradients */
+  --festive-bg-light:
+    radial-gradient(circle at 15% 50%, rgba(255, 143, 163, 0.15), transparent 25%),
+    /* Soft Red */
+    radial-gradient(circle at 85% 30%, rgba(128, 185, 24, 0.15), transparent 25%),
+    /* Soft Green */
+    radial-gradient(circle at 50% 50%, rgba(224, 242, 254, 0.5), transparent 50%),
+    /* Light Blue/White center */
+    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.8) 0%, transparent 50%),
+    /* White shine top-left */
+    linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  /* Soft white/slate base */
+
+  --festive-bg-dark:
+    radial-gradient(circle at 20% 20%, rgba(255, 143, 163, 0.1), transparent 40%),
+    /* Red glow */
+    radial-gradient(circle at 80% 80%, rgba(128, 185, 24, 0.1), transparent 40%),
+    /* Green glow */
+    radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.2), transparent 60%),
+    /* Deep Blue glow */
+    radial-gradient(at 100% 0%, rgba(255, 214, 10, 0.05) 0%, transparent 30%),
+    /* Gold hint */
+    linear-gradient(to bottom right, #0f172a, #1e293b);
+  /* Midnight base */
+}
+
+body {
+  color: var(--foreground);
+  background: var(--festive-bg-dark);
+  /* Default to dark for that premium feel */
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+}
+
+@utility glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-xl;
+}
+
+@utility glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg transition-all duration-300 hover:bg-white/10 hover:shadow-2xl hover:-translate-y-1;
+}
+
+@utility text-glow {
+  text-shadow: 0 0 20px rgba(255, 214, 10, 0.3), 0 0 40px rgba(255, 143, 163, 0.1);
+}
+
+@utility text-festive {
+  @apply font-serif font-bold bg-clip-text text-transparent bg-gradient-to-r from-holiday-red via-holiday-gold to-holiday-green;
+}
